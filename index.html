@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17251d">
+  <title>MARCIN WORLD — Życie na farmie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🐔</div>
+        <div>
+          <div class="brand-name">MARCIN WORLD</div>
+          <div class="brand-subtitle">MAŁY ŚWIAT, WIELKA FARMA</div>
+        </div>
+      </div>
+
+      <div class="top-resources">
+        <div class="resource"><span>🪙</span><strong id="coins">150</strong></div>
+        <div class="resource"><span>🌾</span><strong id="feed">30</strong></div>
+        <div class="resource"><span>💧</span><strong id="water">30</strong></div>
+        <div class="resource"><span>🥚</span><strong id="eggs">0</strong></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-button" id="saveButton" title="Zapisz grę">💾</button>
+        <button class="icon-button" id="soundButton" title="Dźwięk">🔊</button>
+        <button class="icon-button" id="settingsButton" title="Ustawienia">⚙️</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar left-sidebar">
+        <section class="panel farm-panel">
+          <div class="panel-heading">
+            <span>🏡</span>
+            <h2>Twoja farma</h2>
+          </div>
+          <div class="farm-name">Gospodarstwo Marcina</div>
+          <div class="farm-level">
+            <span>Poziom farmy</span>
+            <strong id="level">1</strong>
+          </div>
+          <div class="xp-track"><div id="xpBar"></div></div>
+          <div class="xp-label" id="xpText">0 / 100 XP</div>
+          <div class="farm-stats">
+            <div><span>🐔</span><strong id="chickenCount">3</strong><small>Kurczaki</small></div>
+            <div><span>🏠</span><strong id="buildingCount">1</strong><small>Budynki</small></div>
+            <div><span>❤️</span><strong id="averageMood">100%</strong><small>Dobrostan</small></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><span>🌤️</span><h2>Warunki</h2></div>
+          <div class="weather-card">
+            <div class="weather-icon" id="weatherIcon">☀️</div>
+            <div>
+              <strong id="weatherName">Słonecznie</strong>
+              <small id="temperature">22°C</small>
+            </div>
+          </div>
+          <div class="season-row">
+            <span id="season">🌱 Wiosna</span>
+            <span id="day">Dzień 1</span>
+          </div>
+          <div class="season-row">
+            <span>🕒 Godzina</span>
+            <strong id="clock">08:00</strong>
+          </div>
+        </section>
+
+        <section class="panel chicken-panel">
+          <div class="panel-heading">
+            <span>🐣</span>
+            <h2>Stado</h2>
+            <button class="small-button" id="addChickenButton">＋</button>
+          </div>
+          <div id="chickenList" class="chicken-list"></div>
+        </section>
+      </aside>
+
+      <section class="world-section">
+        <div class="world-toolbar">
+          <div>
+            <div class="world-title">🌿 Gospodarstwo Marcina</div>
+            <div class="world-description">Twój kawałek świata. Rozwijaj go po swojemu.</div>
+          </div>
+          <div class="world-toolbar-actions">
+            <button class="tool-button active" data-tool="select">👆 Wybierz</button>
+            <button class="tool-button" data-tool="move">🧭 Przesuń</button>
+          </div>
+        </div>
+
+        <div class="world-frame">
+          <canvas id="worldCanvas" width="1000" height="700"></canvas>
+          <div class="world-hint" id="worldHint">Kliknij kurczaka, aby zobaczyć jego potrzeby.</div>
+          <div class="world-zoom">
+            <button id="zoomOut">−</button>
+            <span id="zoomValue">100%</span>
+            <button id="zoomIn">＋</button>
+          </div>
+        </div>
+
+        <div class="bottom-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">OPIEKA</span>
+            <button class="action-button" id="feedAllButton">🌾 Nakarm stado</button>
+            <button class="action-button" id="waterAllButton">💧 Daj wodę</button>
+            <button class="action-button" id="collectButton">🥚 Zbierz jajka</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="toolbar-label">FARMA</span>
+            <button class="action-button" id="buildButton">🔨 Buduj</button>
+            <button class="action-button" id="shopButton">🛒 Sklep</button>
+            <button class="action-button" id="marketButton">💰 Sprzedaj</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar right-sidebar">
+        <section class="panel selected-panel">
+          <div class="panel-heading"><span>🔎</span><h2>Szczegóły</h2></div>
+          <div id="selectedContent" class="selected-content">
+            <div class="empty-selection">
+              <div>🐔</div>
+              <strong>Wybierz mieszkańca farmy</strong>
+              <p>Kliknij kurczaka na mapie albo na liście stada.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><span>📋</span><h2>Dziennik farmy</h2></div>
+          <div id="eventLog" class="event-log">
+            <div class="log-entry">🌱 Witaj na swojej farmie!</div>
+            <div class="log-entry">🐔 Trzy kurczaki czekają na opiekę.</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><span>⏩</span><h2>Tempo gry</h2></div>
+          <div class="speed-controls">
+            <button data-speed="0" class="speed-button">Ⅱ</button>
+            <button data-speed="1" class="speed-button active">▶ 1×</button>
+            <button data-speed="2" class="speed-button">▶▶ 2×</button>
+            <button data-speed="3" class="speed-button">▶▶▶ 3×</button>
+          </div>
+          <small class="muted">Czas w grze płynie, gdy farma jest aktywna.</small>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Okno</h2>
+        <button class="icon-button" id="closeModal">✕</button>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
